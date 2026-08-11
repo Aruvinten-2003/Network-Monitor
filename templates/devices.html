@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Devices | Network Monitor{% end %}
+{% block page_key %}devices{% end %}
+{% block page_title %}Devices{% end %}
+{% block page_actions %}
+  <button class="btn btn-primary btn-icon" type="button" data-bs-toggle="modal" data-bs-target="#deviceModal"><i class="bi bi-plus-lg"></i><span>Add device</span></button>
+{% end %}
+{% block content %}
+  <section class="page-intro">
+    <div><p>Inventory</p><h2>Monitored devices</h2><span>Register, organize, and inspect every device monitored by the system.</span></div>
+    <div class="page-intro__meta"><span class="status-badge status-badge--online"><i></i><strong id="deviceOnlineSummary">--</strong>&nbsp;online</span><span class="status-badge status-badge--offline"><i></i><strong id="deviceOfflineSummary">--</strong>&nbsp;offline</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="filter-bar">
+      <div class="search-field">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="deviceSearch">Search devices</label>
+        <input class="form-control" id="deviceSearch" type="search" placeholder="Search name, address, or location">
+      </div>
+      <div class="filter-bar__group">
+        <label class="visually-hidden" for="deviceStatusFilter">Filter by status</label>
+        <select class="form-select" id="deviceStatusFilter"><option value="all">All statuses</option><option value="online">Online</option><option value="offline">Offline</option><option value="warning">Warning</option><option value="unknown">Unknown</option></select>
+        <label class="visually-hidden" for="deviceTypeFilter">Filter by type</label>
+        <select class="form-select" id="deviceTypeFilter"><option value="all">All types</option><option value="router">Router</option><option value="switch">Switch</option><option value="server">Server</option><option value="workstation">Workstation</option><option value="printer">Printer</option><option value="firewall">Firewall</option><option value="access-point">Access point</option></select>
+        <button class="btn btn-light btn-icon" id="refreshDevices" type="button"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-md-inline">Refresh</span></button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table app-table app-table--roomy align-middle mb-0">
+        <thead><tr><th>Device</th><th>Address</th><th>Type</th><th>Location</th><th>Status</th><th>Latency</th><th>Monitoring</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody id="deviceTableBody"><tr><td colspan="8"><div class="table-loading"><span class="spinner-border spinner-border-sm"></span>Loading device inventory</div></td></tr></tbody>
+      </table>
+    </div>
+    <footer class="table-footer"><span id="deviceResultCount">0 devices</span><span id="deviceLastUpdated">Not yet updated</span></footer>
+  </section>
+
+  <div class="modal fade" id="deviceModal" tabindex="-1" aria-labelledby="deviceModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content app-modal">
+        <form id="deviceForm">
+          <div class="modal-header">
+            <div><p class="panel__eyebrow">Device inventory</p><h2 class="modal-title" id="deviceModalTitle">Add device</h2></div>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input id="deviceId" name="id" type="hidden">
+            <div class="row g-4">
+              <div class="col-md-6"><label class="form-label" for="deviceName">Device name</label><input class="form-control" id="deviceName" name="name" type="text" placeholder="Core Router 01" required></div>
+              <div class="col-md-6"><label class="form-label" for="deviceAddress">IP address or hostname</label><input class="form-control" id="deviceAddress" name="address" type="text" placeholder="192.168.1.1" required></div>
+              <div class="col-md-6"><label class="form-label" for="deviceType">Device type</label><select class="form-select" id="deviceType" name="type" required><option value="">Select type</option><option value="router">Router</option><option value="switch">Switch</option><option value="server">Server</option><option value="workstation">Workstation</option><option value="printer">Printer</option><option value="firewall">Firewall</option><option value="access-point">Access point</option><option value="other">Other</option></select></div>
+              <div class="col-md-6"><label class="form-label" for="deviceLocation">Location</label><input class="form-control" id="deviceLocation" name="location" type="text" placeholder="Data center / Floor 2"></div>
+              <div class="col-12">
+                <fieldset><legend class="form-label">Monitoring methods</legend><div class="choice-grid">
+                  <label class="choice-card"><input name="methods" type="checkbox" value="ping" checked><span><i class="bi bi-broadcast"></i><strong>Ping</strong><small>Reachability and latency</small></span></label>
+                  <label class="choice-card"><input name="methods" type="checkbox" value="snmp"><span><i class="bi bi-diagram-3"></i><strong>SNMP</strong><small>Device and interface data</small></span></label>
+                  <label class="choice-card"><input name="methods" type="checkbox" value="agent"><span><i class="bi bi-cpu"></i><strong>Agent</strong><small>Host system metrics</small></span></label>
+                </div></fieldset>
+              </div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" id="deviceEnabled" name="enabled" type="checkbox" role="switch" checked><label class="form-check-label" for="deviceEnabled">Enable monitoring immediately</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button class="btn btn-light" type="button" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" id="saveDeviceButton" type="submit"><span>Save device</span></button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% end %}

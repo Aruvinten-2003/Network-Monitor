@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Sign in | Network Monitor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ static_url('css/style.css') }}" rel="stylesheet">
+</head>
+<body class="login-page" data-page="login">
+  <main class="login-shell">
+    <section class="login-visual" aria-labelledby="loginHeroTitle">
+      <a class="brand brand--login" href="/login"><span class="brand__mark" aria-hidden="true"><i class="bi bi-activity"></i></span><span><strong>Network Monitor</strong><small>Operations console</small></span></a>
+      <div class="login-hero">
+        <span class="hero-kicker"><i class="bi bi-broadcast-pin"></i> Live infrastructure visibility</span>
+        <h1 id="loginHeroTitle">Know what is happening across your network.</h1>
+        <p>Track availability, latency, system health, and alerts from one focused operations workspace.</p>
+        <div class="login-benefits">
+          <div><i class="bi bi-lightning-charge-fill"></i><span><strong>Real-time updates</strong><small>WebSocket-powered device status</small></span></div>
+          <div><i class="bi bi-shield-check"></i><span><strong>Actionable alerts</strong><small>Prioritized incidents and history</small></span></div>
+          <div><i class="bi bi-graph-up-arrow"></i><span><strong>Clear trends</strong><small>Latency and health at a glance</small></span></div>
+        </div>
+      </div>
+      <p class="login-visual__footer">Authorized access only &middot; Network operations</p>
+    </section>
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="login-card__header"><span class="login-icon" aria-hidden="true"><i class="bi bi-person-lock"></i></span><p class="page-eyebrow">Welcome back</p><h2 id="loginTitle">Sign in to continue</h2><p>Use your Network Monitor account credentials.</p></div>
+        {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% end %}
+        <form action="/login" method="post" class="login-form" id="loginForm">
+          {% module xsrf_form_html() %}
+          <div><label class="form-label" for="username">Username or email</label><div class="input-icon-group"><i class="bi bi-person"></i><input class="form-control" id="username" name="username" type="text" autocomplete="username" placeholder="admin@example.com" required autofocus></div></div>
+          <div><div class="d-flex justify-content-between align-items-center"><label class="form-label" for="password">Password</label></div><div class="input-icon-group input-icon-group--action"><i class="bi bi-key"></i><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
+          <div class="form-check"><input class="form-check-input" id="remember" name="remember" type="checkbox" value="true"><label class="form-check-label" for="remember">Keep me signed in on this device</label></div>
+          <button class="btn btn-primary btn-lg w-100" type="submit">Sign in <i class="bi bi-arrow-right"></i></button>
+          <p class="form-hint text-center mb-0"><i class="bi bi-lock-fill"></i> Your session is protected with a secure cookie.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="{{ static_url('js/dashboard.js') }}" defer></script>
+</body>
+</html>

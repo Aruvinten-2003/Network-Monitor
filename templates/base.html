@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b1220">
+  <title>{% block title %}Network Monitor{% end %}</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ static_url('css/style.css') }}" rel="stylesheet">
+  {% block head %}{% end %}
+</head>
+<body class="app-body" data-page="{% block page_key %}app{% end %}">
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <aside class="app-sidebar" id="appSidebar" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Network Monitor dashboard">
+        <span class="brand__mark" aria-hidden="true"><i class="bi bi-activity"></i></span>
+        <span>
+          <strong>Network Monitor</strong>
+          <small>Operations console</small>
+        </span>
+      </a>
+
+      <nav class="app-nav">
+        <p class="app-nav__label">Monitor</p>
+        <a class="app-nav__link" data-nav="dashboard" href="/">
+          <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Dashboard</span>
+        </a>
+        <a class="app-nav__link" data-nav="devices" href="/devices">
+          <i class="bi bi-hdd-network-fill" aria-hidden="true"></i><span>Devices</span>
+          <span class="app-nav__badge" id="sidebarDeviceCount">--</span>
+        </a>
+        <a class="app-nav__link" data-nav="alerts" href="/alerts">
+          <i class="bi bi-bell-fill" aria-hidden="true"></i><span>Alerts</span>
+          <span class="app-nav__badge app-nav__badge--danger" id="sidebarAlertCount">--</span>
+        </a>
+
+        <p class="app-nav__label mt-4">Manage</p>
+        <a class="app-nav__link" data-nav="settings" href="/settings">
+          <i class="bi bi-sliders" aria-hidden="true"></i><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-status" aria-live="polite">
+        <span class="connection-dot" id="connectionDot"></span>
+        <span>
+          <strong id="connectionLabel">Connecting</strong>
+          <small id="connectionDetail">Live channel</small>
+        </span>
+      </div>
+
+      <div class="sidebar-user">
+        <span class="avatar" aria-hidden="true">AD</span>
+        <span class="sidebar-user__copy">
+          <strong>Administrator</strong>
+          <small>System access</small>
+        </span>
+        <a class="icon-button icon-button--dark" href="/logout" title="Sign out" aria-label="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </a>
+      </div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button class="icon-button d-lg-none" id="sidebarToggle" type="button" aria-controls="appSidebar" aria-expanded="false" aria-label="Open navigation">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="page-heading min-w-0">
+            <p class="page-eyebrow">Network operations</p>
+            <h1>{% block page_title %}Overview{% end %}</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-clock d-none d-md-flex" aria-label="Current local time">
+            <i class="bi bi-clock"></i>
+            <span id="liveClock">--:--</span>
+          </div>
+          {% block page_actions %}{% end %}
+        </div>
+      </header>
+
+      <main class="app-main" id="mainContent" tabindex="-1">
+        {% block content %}{% end %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ static_url('js/charts.js') }}" defer></script>
+  <script src="{{ static_url('js/websocket.js') }}" defer></script>
+  <script src="{{ static_url('js/dashboard.js') }}" defer></script>
+  {% block scripts %}{% end %}
+</body>
+</html>

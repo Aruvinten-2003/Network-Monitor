@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Alerts | Network Monitor{% end %}
+{% block page_key %}alerts{% end %}
+{% block page_title %}Alert center{% end %}
+{% block page_actions %}
+  <button class="btn btn-light btn-icon" id="refreshAlerts" type="button"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-sm-inline">Refresh</span></button>
+  <button class="btn btn-primary btn-icon" id="acknowledgeSelected" type="button" disabled><i class="bi bi-check2-circle"></i><span>Acknowledge</span></button>
+{% end %}
+{% block content %}
+  <section class="alert-summary" aria-label="Alert summary">
+    <div class="alert-summary__intro"><p>Incident queue</p><h2>Focus on what needs attention</h2><span>Review, acknowledge, and resolve monitoring events.</span></div>
+    <div class="alert-summary__counts">
+      <span class="alert-count alert-count--critical"><small>Critical</small><strong id="alertCriticalCount">--</strong></span>
+      <span class="alert-count alert-count--high"><small>High</small><strong id="alertHighCount">--</strong></span>
+      <span class="alert-count alert-count--warning"><small>Warning</small><strong id="alertWarningCount">--</strong></span>
+      <span class="alert-count"><small>Open total</small><strong id="alertOpenCount">--</strong></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="filter-bar">
+      <div class="search-field"><i class="bi bi-search"></i><label class="visually-hidden" for="alertSearch">Search alerts</label><input class="form-control" id="alertSearch" type="search" placeholder="Search device or alert message"></div>
+      <div class="filter-bar__group">
+        <label class="visually-hidden" for="alertSeverityFilter">Filter severity</label><select class="form-select" id="alertSeverityFilter"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="warning">Warning</option><option value="info">Information</option></select>
+        <label class="visually-hidden" for="alertStatusFilter">Filter status</label><select class="form-select" id="alertStatusFilter"><option value="open">Open alerts</option><option value="acknowledged">Acknowledged</option><option value="resolved">Resolved</option><option value="all">All statuses</option></select>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table app-table app-table--roomy align-middle mb-0">
+        <thead><tr><th class="check-column"><input class="form-check-input" id="selectAllAlerts" type="checkbox" aria-label="Select all visible alerts"></th><th>Severity</th><th>Device</th><th>Alert</th><th>Opened</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody id="alertsTableBody"><tr><td colspan="7"><div class="table-loading"><span class="spinner-border spinner-border-sm"></span>Loading alert queue</div></td></tr></tbody>
+      </table>
+    </div>
+    <footer class="table-footer"><span id="alertResultCount">0 alerts</span><span id="alertsLastUpdated">Not yet updated</span></footer>
+  </section>
+
+  <div class="offcanvas offcanvas-end alert-drawer" tabindex="-1" id="alertDrawer" aria-labelledby="alertDrawerTitle">
+    <div class="offcanvas-header"><div><p class="panel__eyebrow">Alert details</p><h2 class="offcanvas-title" id="alertDrawerTitle">Incident</h2></div><button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body" id="alertDrawerBody"><div class="empty-state"><i class="bi bi-bell"></i><h3>Select an alert</h3><p>Details and available actions will appear here.</p></div></div>
+  </div>
+{% end %}

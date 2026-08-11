@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Settings | Network Monitor{% end %}
+{% block page_key %}settings{% end %}
+{% block page_title %}Settings{% end %}
+{% block page_actions %}
+  <button class="btn btn-primary btn-icon" id="saveSettings" type="submit" form="settingsForm"><i class="bi bi-check2"></i><span>Save changes</span></button>
+{% end %}
+{% block content %}
+  <form id="settingsForm">
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="Settings sections">
+        <a class="active" href="#monitoringSettings"><i class="bi bi-broadcast"></i><span><strong>Monitoring</strong><small>Polling and retention</small></span></a>
+        <a href="#thresholdSettings"><i class="bi bi-speedometer"></i><span><strong>Thresholds</strong><small>Alert conditions</small></span></a>
+        <a href="#notificationSettings"><i class="bi bi-send"></i><span><strong>Notifications</strong><small>Delivery preferences</small></span></a>
+        <a href="#securitySettings"><i class="bi bi-shield-lock"></i><span><strong>Security</strong><small>Session controls</small></span></a>
+      </nav>
+
+      <div class="settings-content">
+        <section class="panel settings-section" id="monitoringSettings">
+          <header class="settings-section__header"><span class="settings-icon"><i class="bi bi-broadcast"></i></span><div><h2>Monitoring defaults</h2><p>Set the standard schedule and data retention for monitored devices.</p></div></header>
+          <div class="settings-section__body row g-4">
+            <div class="col-md-6"><label class="form-label" for="pollInterval">Default polling interval</label><div class="input-group"><input class="form-control" id="pollInterval" name="poll_interval" type="number" min="10" max="3600" value="60" required><span class="input-group-text">seconds</span></div><p class="form-hint">Applied to new devices unless overridden.</p></div>
+            <div class="col-md-6"><label class="form-label" for="metricRetention">Metric retention</label><select class="form-select" id="metricRetention" name="metric_retention"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select><p class="form-hint">Older measurements can be removed automatically.</p></div>
+            <div class="col-12"><div class="setting-toggle"><span><strong>Monitor newly added devices</strong><small>Start scheduled checks immediately after a device is created.</small></span><div class="form-check form-switch"><input class="form-check-input" id="autoEnableDevices" name="auto_enable_devices" type="checkbox" role="switch" checked></div></div></div>
+          </div>
+        </section>
+
+        <section class="panel settings-section" id="thresholdSettings">
+          <header class="settings-section__header"><span class="settings-icon settings-icon--amber"><i class="bi bi-speedometer"></i></span><div><h2>Default alert thresholds</h2><p>Define when monitoring results should create warning or critical alerts.</p></div></header>
+          <div class="settings-section__body">
+            <div class="threshold-grid">
+              <div class="threshold-card"><span><strong>Latency warning</strong><small>Round-trip response time</small></span><div class="input-group"><input class="form-control" id="latencyWarning" name="latency_warning" type="number" min="1" value="150"><span class="input-group-text">ms</span></div></div>
+              <div class="threshold-card"><span><strong>Packet loss warning</strong><small>Loss during polling window</small></span><div class="input-group"><input class="form-control" id="packetLossWarning" name="packet_loss_warning" type="number" min="1" max="100" value="10"><span class="input-group-text">%</span></div></div>
+              <div class="threshold-card"><span><strong>CPU warning</strong><small>Agent-reported utilization</small></span><div class="input-group"><input class="form-control" id="cpuWarning" name="cpu_warning" type="number" min="1" max="100" value="85"><span class="input-group-text">%</span></div></div>
+              <div class="threshold-card"><span><strong>Memory warning</strong><small>Agent-reported utilization</small></span><div class="input-group"><input class="form-control" id="memoryWarning" name="memory_warning" type="number" min="1" max="100" value="90"><span class="input-group-text">%</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel settings-section" id="notificationSettings">
+          <header class="settings-section__header"><span class="settings-icon settings-icon--violet"><i class="bi bi-send"></i></span><div><h2>Notifications</h2><p>Choose how operators are informed when important events occur.</p></div></header>
+          <div class="settings-section__body">
+            <div class="setting-toggle"><span><strong>Browser notifications</strong><small>Show notifications while this dashboard is open.</small></span><div class="form-check form-switch"><input class="form-check-input" id="browserNotifications" name="browser_notifications" type="checkbox" role="switch" checked></div></div>
+            <div class="setting-toggle"><span><strong>Email notifications</strong><small>Send critical and high-severity alerts to the address below.</small></span><div class="form-check form-switch"><input class="form-check-input" id="emailNotifications" name="email_notifications" type="checkbox" role="switch"></div></div>
+            <div class="mt-4"><label class="form-label" for="notificationEmail">Notification email</label><input class="form-control" id="notificationEmail" name="notification_email" type="email" placeholder="operations@example.com"><p class="form-hint">Email delivery requires SMTP configuration in the backend.</p></div>
+          </div>
+        </section>
+
+        <section class="panel settings-section" id="securitySettings">
+          <header class="settings-section__header"><span class="settings-icon settings-icon--green"><i class="bi bi-shield-lock"></i></span><div><h2>Session security</h2><p>Control operator sessions and audit visibility.</p></div></header>
+          <div class="settings-section__body row g-4">
+            <div class="col-md-6"><label class="form-label" for="sessionTimeout">Inactive session timeout</label><select class="form-select" id="sessionTimeout" name="session_timeout"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option></select></div>
+            <div class="col-md-6"><label class="form-label" for="auditRetention">Audit log retention</label><select class="form-select" id="auditRetention" name="audit_retention"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">1 year</option></select></div>
+            <div class="col-12"><div class="setting-toggle"><span><strong>Record configuration changes</strong><small>Keep an audit event when devices, rules, or settings are modified.</small></span><div class="form-check form-switch"><input class="form-check-input" id="auditChanges" name="audit_changes" type="checkbox" role="switch" checked></div></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </form>
+{% end %}
